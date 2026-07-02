@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
-import { Terminal, X, RefreshCw, Play, Pause, AlertTriangle, Battery, Zap, History } from "lucide-react";
+import { Terminal, X, RefreshCw, Play, Pause, AlertTriangle, Battery, Zap, History, ShieldAlert } from "lucide-react";
 import { audioSystem } from "../utils/audioSystem";
 import { powerSystem, PowerLogEvent } from "../utils/powerSystem";
 
@@ -54,7 +54,7 @@ const BOOT_LOGS_TEMPLATE: LogLine[] = [
 ];
 
 export default function SystemLogsModal({ isOpen, onClose }: SystemLogsModalProps) {
-  const [activeTab, setActiveTab] = useState<"boot" | "power">("boot");
+  const [activeTab, setActiveTab] = useState<"boot" | "power" | "intel">("boot");
   const [powerLogs, setPowerLogs] = useState<PowerLogEvent[]>(() => powerSystem.getLogs());
   const [displayedLogs, setDisplayedLogs] = useState<LogLine[]>([]);
   const [currentLineIndex, setCurrentLineIndex] = useState(0);
@@ -163,21 +163,38 @@ export default function SystemLogsModal({ isOpen, onClose }: SystemLogsModalProp
             }`}
           >
             <Terminal className="w-3.5 h-3.5" />
-            <span>[ BOOT_DIAGNOSTICS_LOGS ]</span>
+            <span className="hidden sm:inline">[ BOOT_DIAGNOSTICS_LOGS ]</span>
+            <span className="sm:hidden">BOOT</span>
           </button>
           <button
             onClick={() => {
               audioSystem.playClickSound();
               setActiveTab("power");
             }}
-            className={`flex-1 py-2 flex items-center justify-center gap-2 transition-all cursor-pointer ${
+            className={`flex-1 py-2 flex items-center justify-center gap-2 border-r border-[#00FF41]/15 transition-all cursor-pointer ${
               activeTab === "power"
                 ? "text-[#00E5FF] bg-[#00E5FF]/10 font-bold border-b-2 border-b-[#00E5FF]"
                 : "text-neutral-500 hover:text-white hover:bg-neutral-900/40"
             }`}
           >
             <Battery className="w-3.5 h-3.5" />
-            <span>[ SYSTEM_POWER_LOGS ]</span>
+            <span className="hidden sm:inline">[ SYSTEM_POWER_LOGS ]</span>
+            <span className="sm:hidden">POWER</span>
+          </button>
+          <button
+            onClick={() => {
+              audioSystem.playClickSound();
+              setActiveTab("intel");
+            }}
+            className={`flex-1 py-2 flex items-center justify-center gap-2 transition-all cursor-pointer ${
+              activeTab === "intel"
+                ? "text-red-500 bg-red-500/10 font-bold border-b-2 border-b-red-500"
+                : "text-neutral-500 hover:text-white hover:bg-neutral-900/40"
+            }`}
+          >
+            <ShieldAlert className="w-3.5 h-3.5 text-red-500" />
+            <span className="hidden sm:inline">[ THREAT_INTEL_LOGS ]</span>
+            <span className="sm:hidden">INTEL</span>
           </button>
         </div>
 
@@ -245,7 +262,7 @@ export default function SystemLogsModal({ isOpen, onClose }: SystemLogsModalProp
                 </button>
               </div>
             </>
-          ) : (
+          ) : activeTab === "power" ? (
             <>
               <div className="flex items-center gap-4">
                 <span className="text-[#00E5FF] font-bold">POWER_LOGS_ENGINE: ACTIVE</span>
@@ -286,6 +303,15 @@ export default function SystemLogsModal({ isOpen, onClose }: SystemLogsModalProp
                 </button>
               </div>
             </>
+          ) : (
+            <>
+              <div className="flex items-center gap-4">
+                <span className="text-red-500 font-bold">THREAT_INTEL_DB: ONLINE</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-neutral-500 text-[8px] uppercase">TARGET_SPA_RECON_ACTIVE</span>
+              </div>
+            </>
           )}
         </div>
 
@@ -324,7 +350,7 @@ export default function SystemLogsModal({ isOpen, onClose }: SystemLogsModalProp
                 </div>
               )}
             </>
-          ) : (
+          ) : activeTab === "power" ? (
             // POWER LOGS VIEW
             <div className="space-y-4 animate-[fadeIn_0.15s_ease-out] text-neutral-300">
               {/* Dynamic Power Metrics Header */}
@@ -406,6 +432,103 @@ export default function SystemLogsModal({ isOpen, onClose }: SystemLogsModalProp
                 </div>
               )}
             </div>
+          ) : (
+            // THREAT INTEL LOGS VIEW
+            <div className="space-y-4 animate-[fadeIn_0.15s_ease-out] text-neutral-300">
+              <div className="flex items-center justify-between border-b border-red-500/20 pb-2">
+                <div className="flex items-center gap-1.5 text-red-500 font-bold uppercase tracking-wider text-[10px]">
+                  <ShieldAlert className="w-3.5 h-3.5 text-red-500" />
+                  <span>Threat Intel: Bumble App Architecture</span>
+                </div>
+                <span className="text-[8px] text-neutral-500 uppercase">CLASSIFIED: AUDIT_WRITEUP</span>
+              </div>
+
+              {/* Diagnostic Grid */}
+              <div className="border border-red-500/25 bg-red-950/5 p-3 rounded-[2px] space-y-2">
+                <div className="text-[8.5px] font-mono text-red-400 tracking-wider font-bold border-b border-red-500/10 pb-1 uppercase">
+                  [ Target Diagnostics Map ]
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-[9.5px]">
+                  <div className="flex justify-between border-b border-neutral-900 pb-1">
+                    <span className="text-neutral-500 uppercase font-mono">Entry Point</span>
+                    <span className="text-white font-bold select-all">https://gew3.bumble.com/app</span>
+                  </div>
+                  <div className="flex justify-between border-b border-neutral-900 pb-1">
+                    <span className="text-neutral-500 uppercase font-mono">Root Element</span>
+                    <span className="text-white select-all">div#main (SPA Mount)</span>
+                  </div>
+                  <div className="flex justify-between border-b border-neutral-900 pb-1">
+                    <span className="text-neutral-500 uppercase font-mono">API Hook</span>
+                    <span className="text-yellow-400 font-bold select-all">mwebapi.phtml?SERVER_GET_USER_LIST</span>
+                  </div>
+                  <div className="flex justify-between border-b border-neutral-900 pb-1">
+                    <span className="text-neutral-500 uppercase font-mono">Consent Frame</span>
+                    <span className="text-neutral-300">Sourcepoint CMP, TCF, USP</span>
+                  </div>
+                  <div className="sm:col-span-2 flex flex-col pt-1">
+                    <span className="text-neutral-500 uppercase font-mono mb-1">Tracking Integrations</span>
+                    <span className="text-[#00E5FF] font-semibold">GTM, Facebook Pixel, LinkedIn Insight, Taboola, Pinterest</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Key Findings */}
+              <div className="space-y-2">
+                <div className="font-mono text-[9px] tracking-widest text-red-400 border-b border-red-500/10 pb-1 uppercase font-semibold">
+                  [ Actionable Findings & Vulnerability Assessment ]
+                </div>
+                <div className="space-y-2 text-[9.5px] leading-relaxed">
+                  <div className="p-2 border border-neutral-900 bg-neutral-950/40 rounded-[2px]">
+                    <div className="flex items-center gap-1.5 font-bold text-white mb-0.5">
+                      <span className="w-1.5 h-1.5 bg-[#00E5FF] rounded-full" />
+                      <span>Application Structure (SPA)</span>
+                    </div>
+                    <p className="text-neutral-400 ml-3">
+                      The platform uses a Single Page Application (SPA) architecture. The HTML source serves as a shell, with core logic residing in compiled, versioned bundles like <code className="text-[#00E5FF] bg-neutral-900 px-1 py-0.25 rounded-[1px]">main.js</code> and <code className="text-[#00E5FF] bg-neutral-900 px-1 py-0.25 rounded-[1px]">vendor.js</code>.
+                    </p>
+                  </div>
+                  <div className="p-2 border border-neutral-900 bg-neutral-950/40 rounded-[2px]">
+                    <div className="flex items-center gap-1.5 font-bold text-white mb-0.5">
+                      <span className="w-1.5 h-1.5 bg-red-500 rounded-full" />
+                      <span>Premium Feature Entitlements Paywall</span>
+                    </div>
+                    <p className="text-neutral-400 ml-3">
+                      Entitlements, match list retrieval (e.g., beeline), and premium states are strictly enforced via server-side session checks. Client-side modifications to the DOM (<code className="text-red-400 bg-neutral-900 px-1 py-0.25 rounded-[1px]">div.app</code>) or local overrides cannot bypass the paywall or fetch restricted server datasets.
+                    </p>
+                  </div>
+                  <div className="p-2 border border-neutral-900 bg-neutral-950/40 rounded-[2px]">
+                    <div className="flex items-center gap-1.5 font-bold text-white mb-0.5">
+                      <span className="w-1.5 h-1.5 bg-yellow-500 rounded-full" />
+                      <span>Privacy & Consent Safeguards</span>
+                    </div>
+                    <p className="text-neutral-400 ml-3">
+                      The application implements cookie consent enforcement using the Sourcepoint framework. Strict TCF/USP API stubs are instantiated prior to executing telemetry and advertisement trackers to prevent pre-consent compliance leaks.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Technical Guidance */}
+              <div className="space-y-2">
+                <div className="font-mono text-[9px] tracking-widest text-[#00E5FF] border-b border-red-500/10 pb-1 uppercase font-semibold">
+                  [ Code Auditing & Network Strategy ]
+                </div>
+                <div className="space-y-2 text-[9.5px]">
+                  <div className="space-y-1">
+                    <div className="text-neutral-500 font-mono text-[8px]">1. DOM MOUNTING CONTAINER</div>
+                    <pre className="p-2 bg-black border border-neutral-900 text-[#00FF41] rounded-[2px] overflow-x-auto font-mono text-[8.5px]">
+                      {`<!-- Target container for the client-side application -->\n<div class="app" id="main"></div>`}
+                    </pre>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="text-neutral-500 font-mono text-[8px]">2. SECURE NETWORK VALIDATION</div>
+                    <p className="text-neutral-400 leading-relaxed pl-1">
+                      Data is fetched dynamically via HTTP queries to the <code className="text-[#00FF41]">mwebapi.phtml</code> endpoint. To prevent client-side authorization bypasses, audits must verify backend validation of session cookie claims and restrict response content for unentitled users.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
           )}
 
           <div ref={terminalEndRef} />
@@ -428,13 +551,22 @@ export default function SystemLogsModal({ isOpen, onClose }: SystemLogsModalProp
                 )}
               </div>
             </>
-          ) : (
+          ) : activeTab === "power" ? (
             <>
               <div>
                 TOTAL POWER LOGS: {powerLogs.filter(e => e.reason).length} ACTIVE
               </div>
               <div>
                 <span className="text-[#00E5FF] font-bold animate-pulse">● POWER CELLS STABLE</span>
+              </div>
+            </>
+          ) : (
+            <>
+              <div>
+                RECON METRICS: 5 ATTRIBUTES / 3 FINDINGS
+              </div>
+              <div>
+                <span className="text-red-500 font-bold animate-pulse">● SEC_AUDIT_REPORT_LOADED</span>
               </div>
             </>
           )}

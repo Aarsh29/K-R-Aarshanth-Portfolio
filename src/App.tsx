@@ -80,27 +80,70 @@ export default function App() {
   };
 
   const [battery, setBattery] = useState(100);
+  const [deviceBatterySynced, setDeviceBatterySynced] = useState(false);
+  const [isCharging, setIsCharging] = useState(false);
   const currentSlideRef = useRef(0);
 
   useEffect(() => {
     currentSlideRef.current = currentSlide;
   }, [currentSlide]);
 
-  // Decrement battery gradually over time
   useEffect(() => {
     if (!isBooted) return;
+
+    const initDeviceBattery = async () => {
+      if (!("getBattery" in navigator)) {
+        return;
+      }
+
+      try {
+        const batteryManager = await (navigator as any).getBattery();
+        const syncBattery = () => {
+          const level = Math.round((batteryManager.level ?? 0) * 100);
+          setBattery(level);
+          setIsCharging(Boolean(batteryManager.charging));
+          setDeviceBatterySynced(true);
+        };
+
+        syncBattery();
+
+        batteryManager.addEventListener("levelchange", syncBattery);
+        batteryManager.addEventListener("chargingchange", syncBattery);
+
+        return () => {
+          batteryManager.removeEventListener("levelchange", syncBattery);
+          batteryManager.removeEventListener("chargingchange", syncBattery);
+        };
+      } catch (error) {
+        console.warn("Battery API not available or permission denied:", error);
+      }
+    };
+
+    const cleanupPromise = initDeviceBattery();
+    return () => {
+      cleanupPromise?.then((cleanup) => {
+        if (typeof cleanup === "function") {
+          cleanup();
+        }
+      });
+    };
+  }, [isBooted]);
+
+  // Decrement battery gradually over time when device battery sync is unavailable
+  useEffect(() => {
+    if (!isBooted || deviceBatterySynced) return;
     const timer = setInterval(() => {
       setBattery((b) => Math.max(5, b - 1));
     }, 15000);
     return () => clearInterval(timer);
-  }, [isBooted]);
+  }, [isBooted, deviceBatterySynced]);
 
-  // Also decrement when navigating slides
+  // Also decrement when navigating slides only when not synced to a real device battery
   useEffect(() => {
-    if (isBooted) {
+    if (isBooted && !deviceBatterySynced) {
       setBattery((b) => Math.max(5, b - 1));
     }
-  }, [currentSlide, isBooted]);
+  }, [currentSlide, isBooted, deviceBatterySynced]);
 
   const prevBatteryRef = useRef(100);
   const lastLoggedSlideRef = useRef(0);

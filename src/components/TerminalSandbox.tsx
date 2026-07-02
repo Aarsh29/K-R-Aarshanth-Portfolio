@@ -17,7 +17,7 @@ export default function TerminalSandbox() {
   const [tempInput, setTempInput] = useState("");
   const terminalEndRef = useRef<HTMLDivElement | null>(null);
 
-  const commands: Record<string, string | (() => string | TerminalLine[])> = {
+  const commands: Record<string, string | ((args?: string[]) => string | TerminalLine[])> = {
     help: () => [
       { text: "Available commands:", type: "system" },
       { text: "  help        - Display command menu", type: "system" },
@@ -26,6 +26,7 @@ export default function TerminalSandbox() {
       { text: "  logs        - View real-time security log alerts", type: "system" },
       { text: "  cve         - Query the local database for high-severity CVEs", type: "system" },
       { text: "  ping        - Check secure handshaking latency metrics", type: "system" },
+      { text: "  bumble      - View Bumble web application architecture analysis", type: "system" },
       { text: "  ctf         - Display capture the flag security game status", type: "success" },
       { text: "  clear       - Clear terminal window logs", type: "system" },
     ],
@@ -85,6 +86,48 @@ export default function TerminalSandbox() {
       { text: "  Flag 2 (Terminal)  - Located inside this shell. Type 'secret'.", type: "success" },
       { text: "  Flag 3 (Override)  - Cipher stream located inside Slide 5 Decryption Center hints.", type: "system" },
     ],
+    bumble: (args?: string[]) => {
+      const showFull = args && args.includes("--full");
+      if (showFull) {
+        return [
+          { text: "=== BUMBLE ARCHITECTURE AUDIT: FULL DATA DISPATCH ===", type: "success" },
+          { text: "Target URL: https://gew3.bumble.com/app", type: "system" },
+          { text: "SPA Root Container: div#main", type: "system" },
+          { text: "--------------------------------------------------", type: "system" },
+          { text: "[*] Actionable Findings:", type: "success" },
+          { text: "  1. App Structure: Single Page Application shell. Assets are loaded in", type: "system" },
+          { text: "     hashed bundles (main.[hash].css / vendor.js).", type: "system" },
+          { text: "  2. Paywall Protection: Entitlements are validated and managed entirely", type: "warn" },
+          { text: "     server-side. Client DOM modification or CSS overrides CANNOT bypass", type: "warn" },
+          { text: "     paywalls or fetch restricted api datasets.", type: "warn" },
+          { text: "  3. Consent Framework: Sourcepoint CMP cookie gates must initialize", type: "system" },
+          { text: "     prior to tracker execution to prevent compliance leaks.", type: "system" },
+          { text: "--------------------------------------------------", type: "system" },
+          { text: "[*] Code Auditing & Implementation Details:", type: "success" },
+          { text: "  DOM mount container syntax:", type: "system" },
+          { text: "    <div class=\"app\" id=\"main\"></div>", type: "warn" },
+          { text: "  Core API Endpoint:", type: "system" },
+          { text: "    mwebapi.phtml?SERVER_GET_USER_LIST", type: "warn" },
+          { text: "  Security Strategy Recommendation:", type: "success" },
+          { text: "    Ensure authorization filters reject unauthorized session cookie claims", type: "success" },
+          { text: "    at the REST endpoint rather than hiding DOM nodes via UI flags.", type: "success" },
+          { text: "STATUS: COMPLETED // REPORT DISPATCHED", type: "success" }
+        ];
+      }
+      return [
+        { text: "=== BUMBLE ARCHITECTURE AUDIT: SUMMARY ===", type: "success" },
+        { text: "Target URL: https://gew3.bumble.com/app", type: "system" },
+        { text: "Mount Node: div#main (SPA Mount point)", type: "system" },
+        { text: "API Endpoint: mwebapi.phtml?SERVER_GET_USER_LIST", type: "system" },
+        { text: "Consent CMP: Sourcepoint Cookie Consent (strict gates active)", type: "success" },
+        { text: "Tracking: GTM, FB Pixel, LI Insight, Taboola, Pinterest", type: "warn" },
+        { text: "", type: "system" },
+        { text: "Paywall status: SERVER-ENFORCED paywall active.", type: "warn" },
+        { text: "Client-side DOM/CSS manipulations cannot bypass paywalls.", type: "warn" },
+        { text: "", type: "system" },
+        { text: "Type 'bumble --full' to view code audits and secure network guidance.", type: "success" }
+      ];
+    },
   };
 
   const handleCommand = (e: React.FormEvent) => {
@@ -105,16 +148,20 @@ export default function TerminalSandbox() {
 
     const newHistory = [...history, { text: `> ${input}`, type: "input" as const }];
 
-    if (cleanInput === "clear") {
+    const parts = cleanInput.split(/\s+/);
+    const cmd = parts[0];
+    const args = parts.slice(1);
+
+    if (cmd === "clear") {
       setHistory([]);
       setInput("");
       return;
     }
 
-    if (commands[cleanInput]) {
-      const output = commands[cleanInput];
+    if (commands[cmd]) {
+      const output = commands[cmd];
       if (typeof output === "function") {
-        const resolved = output();
+        const resolved = (output as any)(args);
         if (Array.isArray(resolved)) {
           setHistory([...newHistory, ...resolved]);
         } else {
@@ -126,7 +173,7 @@ export default function TerminalSandbox() {
     } else {
       setHistory([
         ...newHistory,
-        { text: `bash: command not found: ${cleanInput}. Type 'help' for available commands.`, type: "error" },
+        { text: `bash: command not found: ${cmd}. Type 'help' for available commands.`, type: "error" },
       ]);
     }
 
