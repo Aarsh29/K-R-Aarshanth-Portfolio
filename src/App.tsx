@@ -33,10 +33,8 @@ const NAV_LABELS = ["Home", "Intel", "Focus", "Tools", "Ops", "Timeline", "Secur
 
 // Typewriter effect state
 const ROLES = [
-  "Cybersecurity Intern (Red Teaming)",
-  "Red Team Operator",
-  "Vulnerability Exploit Researcher",
-  "Adversarial Simulator",
+  "Cybersecurity Researcher",
+  "Security Analyst",
   "Security Automation Builder"
 ];
 
@@ -600,11 +598,6 @@ export default function App() {
                   ? "opacity-100 scale-100 pointer-events-auto"
                   : "opacity-0 scale-95 pointer-events-none"
               }`}>
-                <div className="font-mono text-[9px] md:text-[10px] tracking-[1.5px] md:tracking-[3px] text-red-500 uppercase mb-5 flex flex-wrap items-center justify-center gap-1.5 md:gap-2 font-bold animate-pulse text-center leading-relaxed max-w-xs sm:max-w-md md:max-w-xl">
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping flex-shrink-0" />
-                  <span>Cybersecurity Intern (Red Teaming) @ Cyart Tech LLP  ·  Remote (Gujarat, India)</span>
-                </div>
-
                 <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10">
                   <div className="flex-shrink-0 relative">
                     <SecureAvatar />
@@ -620,11 +613,8 @@ export default function App() {
                     </div>
 
                     <div className="flex flex-wrap gap-2 mt-6 justify-center md:justify-start">
-                      <span className="text-[10px] font-mono tracking-wider text-red-500 border border-red-500/40 bg-red-950/10 px-3 py-1 rounded-[2px] font-bold shadow-[0_0_8px_rgba(239,68,68,0.15)]">
-                        RED TEAMING
-                      </span>
                       <span className="text-[10px] font-mono tracking-wider text-[#00FF41] border border-[#00FF41]/35 bg-[#050505]/80 px-3 py-1 rounded-[2px]">
-                        Adversarial Emulation
+                        Security Research
                       </span>
                       <span className="text-[10px] font-mono tracking-wider text-[#00E5FF] border border-[#00E5FF]/35 bg-[#050505]/80 px-3 py-1 rounded-[2px]">
                         B.Tech CSE (Cyber Security)
@@ -669,8 +659,8 @@ export default function App() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 items-stretch">
                       <div className="p-4 h-full flex flex-col justify-between bg-red-950/5 border border-red-500/20 rounded-[2px] shadow-[0_0_8px_rgba(239,68,68,0.05)]">
                         <div>
-                          <div className="font-mono text-[9px] text-red-500 tracking-wider mb-1">■ RED TEAMING & CYBER</div>
-                          <p className="text-[10.5px] text-red-200/75 leading-snug">Emulating adversarial behavior, attack surface mappings, and vulnerability discovery.</p>
+                          <div className="font-mono text-[9px] text-[#00E5FF] tracking-wider mb-1">■ SECURITY RESEARCH</div>
+                          <p className="text-[10.5px] text-[#00FF41]/75 leading-snug">Exploring system security, risk assessment, and vulnerability discovery.</p>
                         </div>
                       </div>
                       <div className="p-4 h-full flex flex-col justify-between bg-[#050505]/60 border border-[#00FF41]/15 rounded-[2px]">
@@ -712,12 +702,6 @@ export default function App() {
                       <p className="text-xs md:text-[12.5px] leading-relaxed text-[#00FF41]/85 flex-1">
                         What pushes me is simple: I want to build things that actually matter and work in the real world. I’m not interested in surface-level knowledge. I aim to understand systems deeply, build with intent, and continuously move from "I know this" to "I can execute this" under real constraints.
                       </p>
-                      <div className="inline-flex items-center gap-2 border border-red-500/25 bg-red-950/20 px-3 py-1.5 rounded-[2px] mt-2 w-max shadow-[0_0_10px_rgba(239,68,68,0.1)]">
-                        <span className="w-1.5 h-1.5 bg-red-500 rounded-full blink" />
-                        <span className="font-mono text-[9px] text-red-400 tracking-wider uppercase font-semibold">
-                          Red Team Intern @ Cyart Tech (2026)
-                        </span>
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -751,43 +735,28 @@ export default function App() {
                       </div>
                       <div className="space-y-4">
                         {experiences.map((exp, idx) => {
-                          const isRedTeaming = exp.role.includes("Red Teaming");
-                          const themeColor = exp.color || "#00FF41";
-                          const borderClass = isRedTeaming 
-                            ? "border-red-500/25 hover:border-red-500/50 shadow-[0_0_15px_rgba(239,68,68,0.08)] bg-red-950/5" 
-                            : "border-[#00FF41]/10 hover:border-[#00FF41]/30 hover:shadow-[0_0_15px_rgba(0,255,65,0.02)]";
-                          const arrowColor = isRedTeaming ? "text-red-500" : "text-[#00FF41]";
-                          const pointTextColor = isRedTeaming ? "text-red-200/80" : "text-[#00FF41]/80";
-                          const subColor = isRedTeaming ? "text-red-400" : "text-[#00E5FF]";
-                          const periodColor = isRedTeaming ? "text-red-500/60" : "text-[#00FF41]/50";
-                          
                           return (
                             <div 
                               key={idx} 
-                              className={`cyber-card p-5 rounded-[3px] flex gap-4 bg-black/60 border transition-all duration-300 ${borderClass}`}
+                              className="cyber-card p-5 rounded-[3px] flex gap-4 bg-black/60 border border-[#00FF41]/10 hover:border-[#00FF41]/30 hover:shadow-[0_0_15px_rgba(0,255,65,0.02)] transition-all duration-300"
                             >
                               <div
                                 className="w-2 h-2 rounded-full flex-shrink-0 mt-1.5 animate-pulse"
                                 style={{
-                                  backgroundColor: themeColor,
-                                  boxShadow: `0 0 8px ${themeColor}`
+                                  backgroundColor: exp.color || "#00FF41",
+                                  boxShadow: `0 0 8px ${exp.color || "#00FF41"}`
                                 }}
                               />
                               <div>
-                                <div className={`font-bold ${isRedTeaming ? 'text-red-100' : 'text-white'} text-sm md:text-base flex items-center gap-2`}>
+                                <div className="font-bold text-white text-sm md:text-base flex items-center gap-2">
                                   {exp.role}
-                                  {isRedTeaming && (
-                                    <span className="text-[9px] font-mono tracking-wider px-1.5 py-0.5 rounded-[2px] bg-red-950 border border-red-500/30 text-red-500 uppercase animate-pulse">
-                                      OFFENSIVE
-                                    </span>
-                                  )}
                                 </div>
-                                <div className={`font-mono text-xs ${subColor} font-semibold mt-0.5`}>{exp.organization}</div>
-                                <div className={`font-mono text-[9.5px] ${periodColor} uppercase mt-0.5 tracking-wider`}>{exp.period}</div>
+                                <div className="font-mono text-xs text-[#00E5FF] font-semibold mt-0.5">{exp.organization}</div>
+                                <div className="font-mono text-[9.5px] text-[#00FF41]/50 uppercase mt-0.5 tracking-wider">{exp.period}</div>
                                 <div className="mt-3 space-y-1.5">
                                   {exp.points.map((pt, pIdx) => (
-                                    <div key={pIdx} className={`text-xs ${pointTextColor} flex gap-2`}>
-                                      <span className={arrowColor}>›</span>
+                                    <div key={pIdx} className="text-xs text-[#00FF41]/80 flex gap-2">
+                                      <span className="text-[#00FF41]">›</span>
                                       <span>{pt}</span>
                                     </div>
                                   ))}
@@ -1150,11 +1119,6 @@ export default function App() {
                   ? "opacity-100 scale-100 pointer-events-auto"
                   : "opacity-0 scale-95 pointer-events-none"
               }`}>
-                <div className="font-mono text-[9px] md:text-[10px] tracking-[1.5px] md:tracking-[3px] text-red-500 uppercase mb-5 flex flex-wrap items-center justify-center gap-1.5 md:gap-2 font-bold animate-pulse text-center leading-relaxed max-w-xs sm:max-w-md md:max-w-xl">
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping flex-shrink-0" />
-                  <span>Cybersecurity Intern (Red Teaming) @ Cyart Tech LLP  ·  Remote (Gujarat, India)</span>
-                </div>
-
                 <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10">
                   <div className="flex-shrink-0 relative">
                     <SecureAvatar />
@@ -1170,11 +1134,8 @@ export default function App() {
                     </div>
 
                     <div className="flex flex-wrap gap-2 mt-6 justify-center md:justify-start">
-                      <span className="text-[10px] font-mono tracking-wider text-red-500 border border-red-500/40 bg-red-950/10 px-3 py-1 rounded-[2px] font-bold shadow-[0_0_8px_rgba(239,68,68,0.15)]">
-                        RED TEAMING
-                      </span>
                       <span className="text-[10px] font-mono tracking-wider text-[#00FF41] border border-[#00FF41]/35 bg-[#050505]/80 px-3 py-1 rounded-[2px]">
-                        Adversarial Emulation
+                        Security Research
                       </span>
                       <span className="text-[10px] font-mono tracking-wider text-[#00E5FF] border border-[#00E5FF]/35 bg-[#050505]/80 px-3 py-1 rounded-[2px]">
                         B.Tech CSE (Cyber Security)

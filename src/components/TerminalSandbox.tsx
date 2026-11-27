@@ -77,7 +77,7 @@ export default function TerminalSandbox() {
       { text: "DECRYPTING HIDDEN CLI SECTORS...", type: "system" },
       { text: "SUCCESS: SEC_FLAG_EXTRACTED_V4", type: "success" },
       { text: "FLAG: KRA{T3RM1NAL_M4ST3R}", type: "success" },
-      { text: "Submit this flag in the DECRYPTION CENTER on Slide 5 (Timeline) to unlock the red team theme!", type: "warn" },
+      { text: "Submit this flag in the DECRYPTION CENTER on Slide 5 (Timeline) to unlock the security theme!", type: "warn" },
     ],
     ctf: () => [
       { text: "--- KRA CTF RECON ACTIVE ---", type: "system" },

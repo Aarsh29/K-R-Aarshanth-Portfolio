@@ -62,8 +62,8 @@ export default function CommandPalette({ onNavigate, currentSlide }: CommandPale
         id: "sec-0",
         name: "Home Node",
         category: "Section",
-        description: "Welcome terminal, Cybersecurity Red Teaming introduction",
-        meta: "home intro welcome role start main aarshanth red teaming cyart",
+        description: "Welcome terminal and cybersecurity introduction",
+        meta: "home intro welcome role start main aarshanth cybersecurity",
         slideIndex: 0,
       },
       {
@@ -78,8 +78,8 @@ export default function CommandPalette({ onNavigate, currentSlide }: CommandPale
         id: "sec-2",
         name: "Focus (Experience)",
         category: "Section",
-        description: "Red Teaming internship and CSE archivist history",
-        meta: "experience job work history cyart tech kalvium amet university",
+        description: "Professional experience and CSE archivist history",
+        meta: "experience job work history kalvium amet university",
         slideIndex: 2,
       },
       {

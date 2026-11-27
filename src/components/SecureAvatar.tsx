@@ -25,7 +25,7 @@ export default function SecureAvatar() {
 
   return (
     <div className="relative w-28 h-28 md:w-36 md:h-36 rounded-full p-[3px] overflow-hidden flex items-center justify-center select-none">
-      {/* Spinning Gradient Border - uses red and cyan accents for red-teaming vibe */}
+      {/* Spinning gradient border */}
       <div className="absolute inset-0 bg-gradient-to-tr from-red-500 via-[#00FF41] to-[#00E5FF] animate-[spin_6s_linear_infinite] rounded-full" />
       
       {/* Inner container */}

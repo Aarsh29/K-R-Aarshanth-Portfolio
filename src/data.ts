@@ -2,17 +2,6 @@ import { ExperienceCard, SkillCategory, ProjectItem, TimelineItem } from "./type
 
 export const experiences: ExperienceCard[] = [
   {
-    role: "Cybersecurity Intern (Red Teaming)",
-    organization: "Cyart Tech LLP",
-    period: "2026 – Present  ·  Gujarat, India (Remote - Offensive & Adversarial Simulation)",
-    points: [
-      "Simulating advanced persistent threat (APT) attack vectors, crafting custom payload delivery vectors, and analyzing defensive alert signatures.",
-      "Developing automated high-speed web vulnerability scanner utilities to discover OWASP Top 10 exploits on external targets.",
-      "Conducting active network and server penetration tests, using scanning pipelines to identify and exploit misconfigured credentials and exposures."
-    ],
-    color: "#FF3333"
-  },
-  {
     role: "Documentation Archivist (CSE Department)",
     organization: "Kalvium × AMET University",
     period: "2025 – 2026  ·  Chennai, India",
@@ -129,7 +118,7 @@ export const timelineItems: TimelineItem[] = [
   },
   {
     year: "2026",
-    title: "Real Systems, Real Security",
-    desc: "Joined Cyart Tech LLP as a Cybersecurity Intern (Red Teaming), designing custom vulnerability scanners, secure credential systems, and AI-driven phishing detection models. Merging Red Teaming, AI, and Software Engineering."
+    title: "Security & AI Projects",
+    desc: "Built security-focused projects, including vulnerability scanning utilities, secure credential systems, and an AI-driven phishing detection model."
   }
 ];

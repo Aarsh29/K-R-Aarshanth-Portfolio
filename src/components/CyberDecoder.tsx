@@ -192,7 +192,7 @@ export default function CyberDecoder({ onThemeChange }: CyberDecoderProps) {
       <div className="flex items-center justify-between border-b border-[#00FF41]/15 pb-2.5">
         <div className="flex items-center gap-2">
           <Terminal className="w-4 h-4 text-[#00FF41] animate-pulse" />
-          <span className="font-bold text-white uppercase tracking-wider text-[11px]">RED TEAM DECRYPTION CENTER</span>
+          <span className="font-bold text-white uppercase tracking-wider text-[11px]">SECURE DECRYPTION CENTER</span>
         </div>
         <div className="flex gap-1">
           <button

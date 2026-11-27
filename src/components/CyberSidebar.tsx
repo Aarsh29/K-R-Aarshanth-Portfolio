@@ -31,7 +31,7 @@ const sidebarConfigs: Record<number, SidebarConfig> = {
   2: {
     header: "SECURITY_AUDIT",
     rows: [
-      { label: "ACTIVE_LOG", value: "CYART_02" },
+      { label: "ACTIVE_LOG", value: "SECURITY_02" },
       { label: "ENDPOINTS", value: "SECURED", isGreen: true },
       { label: "FIREWALL", value: "ACTIVE", isGreen: true },
       { label: "SYSTEM_TEST", value: "PASSED", isGreen: true },
