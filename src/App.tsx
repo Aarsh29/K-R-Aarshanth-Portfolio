@@ -645,7 +645,7 @@ export default function App() {
                   {/* Detailed narrative intro */}
                   <div className="mb-6 p-4 border border-[#00FF41]/10 bg-[#00FF41]/2 rounded-[3px] space-y-4">
                     <p className="text-xs md:text-sm leading-relaxed text-[#00FF41]/90">
-                      I’m <strong className="text-white font-semibold">K R Aarshanth</strong>, a second-year Computer Science and Engineering student specializing in <strong className="text-[#00E5FF] font-semibold">Cyber Security</strong> at Kalvium × AMET University.
+                      I’m <strong className="text-white font-semibold">K R Aarshanth</strong>, a third-year Computer Science and Engineering student specializing in <strong className="text-[#00E5FF] font-semibold">Cyber Security</strong> at Kalvium × AMET University.
                     </p>
                     <p className="text-xs md:text-sm leading-relaxed text-[#00FF41]/80">
                       My journey into technology did not begin with mastery — it began with curiosity. A simple question led everything: <span className="text-[#00E5FF] italic font-semibold">How do systems work beneath the surface?</span> That curiosity pushed me into programming, where I started understanding how applications are built, how data flows through systems, and how every line of code shapes user experiences.
