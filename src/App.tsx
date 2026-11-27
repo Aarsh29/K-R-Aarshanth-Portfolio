@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import { motion } from "motion/react";
-import { Mail, Github, Linkedin, Phone, ArrowRight, ShieldAlert, Cpu, Database, Activity, Lock, ExternalLink, Battery, BatteryMedium, BatteryLow } from "lucide-react";
+import { Mail, Github, Linkedin, Phone, ArrowRight, ShieldAlert, Cpu, Database, Activity, Lock, ExternalLink, Battery, BatteryMedium, BatteryLow, GraduationCap } from "lucide-react";
 import { experiences, skillCategories, projects, timelineItems } from "./data";
 import IntroLoader from "./components/IntroLoader";
 import CyberCanvas from "./components/CyberCanvas";
@@ -677,6 +677,38 @@ export default function App() {
                       </div>
                     </div>
                   </div>
+
+                  <section className="mb-6 p-5 bg-[#050505]/60 border border-[#00E5FF]/20 rounded-[3px]">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <div className="font-mono text-[10px] tracking-[3px] text-[#00E5FF] uppercase mb-2">
+                          Education
+                        </div>
+                        <h3 className="text-white font-bold text-base md:text-lg">
+                          B.Tech – CSE (Cyber Security)
+                        </h3>
+                        <p className="text-sm text-[#00FF41]/80 mt-1">
+                          Kalvium × AMET University
+                        </p>
+                      </div>
+                      <GraduationCap className="w-5 h-5 text-[#00E5FF] flex-shrink-0" aria-hidden="true" />
+                    </div>
+                    <div className="font-mono text-xs text-[#00FF41]/60 mt-3">
+                      2024–2028
+                    </div>
+                    <div className="mt-4">
+                      <div className="font-mono text-[9px] tracking-widest text-[#00E5FF] uppercase mb-2">
+                        Relevant coursework
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {["Cybersecurity", "Computer Networks", "Database Systems", "Programming Fundamentals"].map((course) => (
+                          <span key={course} className="px-2 py-1 text-[10px] font-mono text-[#00FF41]/80 border border-[#00FF41]/15 rounded-[2px]">
+                            {course}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </section>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                     <div className="flex flex-col gap-3 p-4 bg-[#050505]/30 border border-[#00FF41]/10 rounded-[3px] h-full">
