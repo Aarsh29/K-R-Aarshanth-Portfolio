@@ -29,20 +29,20 @@ const sidebarConfigs: Record<number, SidebarConfig> = {
     ]
   },
   2: {
-    header: "SECURITY_AUDIT",
+    header: "EXPERIENCE_SYNC",
     rows: [
-      { label: "ACTIVE_LOG", value: "SECURITY_02" },
-      { label: "ENDPOINTS", value: "SECURED", isGreen: true },
-      { label: "FIREWALL", value: "ACTIVE", isGreen: true },
-      { label: "SYSTEM_TEST", value: "PASSED", isGreen: true },
+      { label: "ACTIVE_ROLES", value: "4_ENTRIES" },
+      { label: "CLIENT_SITE", value: "YFLYOGA.COM", isGreen: true },
+      { label: "CLOUD_LAB", value: "AWS_EC2_S3", isCyan: true },
+      { label: "BOOTCAMP", value: "IITM_40HR", isGreen: true },
     ],
     consoleLogs: [
-      "> auditing endpoint controls...",
-      "> checking firewall ingress rules...",
-      "> zero vulnerable ports exposed.",
-      "> integrity_check: OK",
-      "> monitoring network interfaces...",
-      "> active threat guard: running."
+      "> loading creaviq internship log...",
+      "> yflyoga.com live status: OK",
+      "> aws ec2 & s3 labs: VERIFIED",
+      "> india space lab training: COMPLETE",
+      "> techobytes iitm bootcamp: 40HR OK",
+      "> records synced."
     ]
   },
   3: {
@@ -81,9 +81,9 @@ const sidebarConfigs: Record<number, SidebarConfig> = {
   5: {
     header: "TIMELINE_SYNC",
     rows: [
-      { label: "START", value: "2024" },
+      { label: "START", value: "2021" },
       { label: "CURRENT", value: "2026" },
-      { label: "MILESTONES", value: "5_SECTORS" },
+      { label: "MILESTONES", value: "6_SECTORS" },
       { label: "REF_CLOCK", value: "UTC_SYNC", isGreen: true },
     ],
     consoleLogs: [

@@ -30,21 +30,21 @@ export default function NetworkGraph() {
 
   // Initialize nodes and links
   const categories = [
-    { id: "cat-sec", label: "Defensive Security", type: "category" as const },
-    { id: "cat-off", label: "Offensive Recon", type: "category" as const },
-    { id: "cat-app", label: "Web Applications", type: "category" as const },
+    { id: "cat-sec", label: "Security Tools", type: "category" as const },
+    { id: "cat-sw", label: "Full-Stack Systems", type: "category" as const },
+    { id: "cat-web", label: "Frontend & Web", type: "category" as const },
   ];
 
   const graphNodes: NetworkNode[] = [
-    { id: "core-system", label: "CORESYSTEM (K R Aarshanth)", type: "core" },
+    { id: "core-system", label: "CORESYSTEM (K. R. Aarshanth)", type: "core" },
     ...categories,
     ...projects.map((proj, idx) => {
       // Map project to category
-      let categoryId = "cat-app";
-      if (proj.name.includes("Phishing") || proj.name.includes("Login")) {
+      let categoryId = "cat-web";
+      if (proj.category === "security") {
         categoryId = "cat-sec";
-      } else if (proj.name.includes("Scanner") || proj.name.includes("Strength")) {
-        categoryId = "cat-off";
+      } else if (proj.category === "software") {
+        categoryId = "cat-sw";
       }
 
       return {
@@ -64,8 +64,8 @@ export default function NetworkGraph() {
   const graphLinks: NetworkLink[] = [
     // Connect Core to Categories
     { source: "core-system", target: "cat-sec" },
-    { source: "core-system", target: "cat-off" },
-    { source: "core-system", target: "cat-app" },
+    { source: "core-system", target: "cat-sw" },
+    { source: "core-system", target: "cat-web" },
     // Connect Projects to Categories
     ...graphNodes
       .filter((n) => n.type === "project")

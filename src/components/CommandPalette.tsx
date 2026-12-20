@@ -62,56 +62,56 @@ export default function CommandPalette({ onNavigate, currentSlide }: CommandPale
         id: "sec-0",
         name: "Home Node",
         category: "Section",
-        description: "Welcome terminal and cybersecurity introduction",
-        meta: "home intro welcome role start main aarshanth cybersecurity",
+        description: "Welcome terminal, Software Developer & Cybersecurity introduction",
+        meta: "home intro welcome role start main aarshanth software developer cybersecurity appsec vapt aws",
         slideIndex: 0,
       },
       {
         id: "sec-1",
         name: "Intel (About)",
         category: "Section",
-        description: "Profile specifications, background, CSE interest, certifications",
-        meta: "about profile education bio info kalvium amet university chennai",
+        description: "Professional summary, education, certifications, achievements and languages",
+        meta: "about profile education bio info kalvium amet university chennai cgpa nptel certifications achievements english tamil telugu",
         slideIndex: 1,
       },
       {
         id: "sec-2",
         name: "Focus (Experience)",
         category: "Section",
-        description: "Professional experience and CSE archivist history",
-        meta: "experience job work history kalvium amet university",
+        description: "Internships, technical training and CSE Documentation Archivist role",
+        meta: "experience job work history creaviq yflyoga hatak r aws india space lab techobytes iit madras archivist kalvium amet",
         slideIndex: 2,
       },
       {
         id: "sec-3",
         name: "Tools (Skills)",
         category: "Section",
-        description: "Cybersecurity, programming toolchains and metrics",
-        meta: "skills stack linux recon nmap programming database cpp java js python",
+        description: "Programming, frontend, backend, databases, cybersecurity, cloud & testing stack",
+        meta: "skills stack python javascript typescript java sql react vite nextjs tailwind nodejs express flask fastapi mongodb postgresql mysql sqlite vapt nmap burp wireshark metasploit sqlmap caldera atomic red team misp opencti aws docker jest supertest socketio",
         slideIndex: 3,
       },
       {
         id: "sec-4",
         name: "Ops (Projects)",
         category: "Section",
-        description: "Offensive tooling, detection models and web applications",
-        meta: "projects zero hunger connect phishing detection vulnerability scanner password strength checker",
+        description: "IHROS, PhishGuard, SHIELD, YFL Yoga and LapSparks projects",
+        meta: "projects ihros hospital caresync phishguard phishing shield password auditor yfl yoga yflyoga lapsparks ecommerce",
         slideIndex: 4,
       },
       {
         id: "sec-5",
         name: "Timeline (Milestones)",
         category: "Section",
-        description: "Chronology of accomplishments, hackathons and milestones",
-        meta: "timeline history academic awards makathon kcg hackathon",
+        description: "Chronology of accomplishments, hackathons, records and internships (2021–2026)",
+        meta: "timeline history academic awards makethon vit amet hackathon noisyfoxes femto satellite rameswaram kalam",
         slideIndex: 5,
       },
       {
         id: "sec-6",
         name: "Secure Link (Contact)",
         category: "Section",
-        description: "Communication handshake, Email, LinkedIn, Github",
-        meta: "contact email phone social media resume linkedin github link",
+        description: "Communication handshake, Email, LinkedIn, GitHub and phone",
+        meta: "contact email phone social media resume linkedin github link aarshanth5119",
         slideIndex: 6,
       },
     ];
@@ -322,7 +322,7 @@ export default function CommandPalette({ onNavigate, currentSlide }: CommandPale
               setSelectedIndex(0);
             }}
             onKeyDown={handleKeyDown}
-            placeholder="Type search queries (e.g. nmap, cyber, project, zero hunger)..."
+            placeholder="Type search queries (e.g. ihros, phishguard, shield, aws, react)..."
             className="flex-1 bg-transparent border-none outline-none text-[#00FF41] placeholder-[#00FF41]/30 text-xs py-0.5 leading-relaxed"
           />
           <div className="flex items-center gap-1.5 shrink-0">

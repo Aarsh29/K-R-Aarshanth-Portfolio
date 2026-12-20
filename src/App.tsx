@@ -1,7 +1,17 @@
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import { motion } from "motion/react";
 import { Mail, Github, Linkedin, Phone, ArrowRight, ShieldAlert, Cpu, Database, Activity, Lock, ExternalLink, Battery, BatteryMedium, BatteryLow, GraduationCap } from "lucide-react";
-import { experiences, skillCategories, projects, timelineItems } from "./data";
+import {
+  profileSummary,
+  education,
+  experiences,
+  leadership,
+  skillCategories,
+  projects,
+  certifications,
+  achievements,
+  timelineItems
+} from "./data";
 import IntroLoader from "./components/IntroLoader";
 import CyberCanvas from "./components/CyberCanvas";
 import CyberSidebar from "./components/CyberSidebar";
@@ -33,9 +43,11 @@ const NAV_LABELS = ["Home", "Intel", "Focus", "Tools", "Ops", "Timeline", "Secur
 
 // Typewriter effect state
 const ROLES = [
-  "Cybersecurity Researcher",
-  "Security Analyst",
-  "Security Automation Builder"
+  "Software Developer",
+  "Cybersecurity Student & Practitioner",
+  "Full-Stack Engineer (React & Node.js)",
+  "AWS Cloud & Docker Builder",
+  "Application Security & VAPT Enthusiast"
 ];
 
 export default function App() {
@@ -454,7 +466,7 @@ export default function App() {
           <header className="fixed top-0 left-0 right-0 z-40 bg-[#0A0A0A]/85 backdrop-blur-xl border-b border-[#00FF41]/10 flex items-center justify-between px-6 md:px-14 py-4 select-none">
             <div className="flex flex-col gap-0.5">
               <div className="font-mono text-sm tracking-[3px] text-[#00FF41] glow-text uppercase">
-                K R Aarshanth
+                K. R. Aarshanth
               </div>
               <div className="hidden sm:flex items-center gap-3 text-[8.5px] font-mono text-[#00FF41]/40 uppercase tracking-widest mt-0.5">
                 <span>LOC: 13.0827° N / 80.2707° E</span>
@@ -536,29 +548,29 @@ export default function App() {
                       <ScrambleText text="Get in Touch" trigger={isSlideActive(6)} />
                     </h2>
                     <p className="text-xs md:text-sm text-[#00FF41]/85 max-w-lg leading-relaxed mb-6">
-                      Cybersecurity researcher and systems builder open to internship, freelance, and security auditor opportunities. Reach out for secure collaborations.
+                      Third-year B.Tech CSE (Cyber Security) student focused on software engineering, application security, VAPT and cloud security. Open to internships, full-stack projects and security collaborations.
                     </p>
 
                     <div className="flex flex-col gap-4">
                       <a
-                        href="mailto:aarshanth5119@gmail.com"
+                        href={`mailto:${profileSummary.email}`}
                         className="inline-flex items-center gap-3 bg-[#00FF41]/4 border border-[#00FF41]/25 hover:border-[#00FF41] text-white px-5 py-3 rounded-[2px] transition-all duration-300 max-w-max hover:shadow-[0_0_12px_rgba(0,255,65,0.4)] font-mono text-xs md:text-sm"
                       >
                         <Mail className="w-4 h-4 text-[#00FF41]" />
-                        <span>aarshanth5119@gmail.com</span>
+                        <span>{profileSummary.email}</span>
                       </a>
 
                       <div className="inline-flex items-center gap-2 border border-[#00FF41]/20 bg-[#00FF41]/4 px-3 py-1.5 rounded-[2px] w-max">
                         <span className="w-1.5 h-1.5 bg-[#00FF41] rounded-full animate-ping" />
                         <span className="font-mono text-[9px] text-[#00FF41] tracking-wider uppercase font-semibold">
-                          Active System Auditor
+                          Software Dev · AppSec · Cloud Security
                         </span>
                       </div>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-4 mt-8 font-mono text-[10px] md:text-xs">
                       <a
-                        href="https://github.com/Aarsh29"
+                        href={profileSummary.github}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-[#00FF41]/50 hover:text-[#00FF41] transition-colors py-1"
@@ -567,7 +579,7 @@ export default function App() {
                       </a>
                       <span className="h-3.5 w-[1px] bg-[#00FF41]/15" />
                       <a
-                        href="https://www.linkedin.com/in/aarsh2906/"
+                        href={profileSummary.linkedin}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-[#00FF41]/50 hover:text-[#00FF41] transition-colors py-1"
@@ -579,7 +591,7 @@ export default function App() {
                         href="tel:+917550028237"
                         className="text-[#00FF41]/50 hover:text-[#00FF41] transition-colors py-1"
                       >
-                        +91 75500 28237
+                        {profileSummary.phone}
                       </a>
                     </div>
                   </div>
@@ -598,13 +610,18 @@ export default function App() {
                   ? "opacity-100 scale-100 pointer-events-auto"
                   : "opacity-0 scale-95 pointer-events-none"
               }`}>
+                <div className="font-mono text-[9px] md:text-[10px] tracking-[1.5px] md:tracking-[3px] text-[#00E5FF] uppercase mb-5 flex flex-wrap items-center justify-center gap-1.5 md:gap-2 font-bold animate-pulse text-center leading-relaxed max-w-xs sm:max-w-md md:max-w-xl">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF] animate-ping flex-shrink-0" />
+                  <span>{profileSummary.headline}  ·  {profileSummary.location}</span>
+                </div>
+
                 <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10">
                   <div className="flex-shrink-0 relative">
                     <SecureAvatar />
                   </div>
                   <div className="text-center md:text-left max-w-lg flex flex-col items-center md:items-start">
                     <h1 className="font-bold text-4xl md:text-6xl tracking-tight leading-[0.95] text-white uppercase mb-4">
-                       <ScrambleText text="K R Aarshanth" trigger={isSlideActive(0)} />
+                       <ScrambleText text="K. R. Aarshanth" trigger={isSlideActive(0)} />
                     </h1>
                     <div className="font-mono text-xs md:text-sm text-[#00FF41]/90 flex items-center justify-center md:justify-start min-h-[24px]">
                       <span>I am a&nbsp;</span>
@@ -613,11 +630,14 @@ export default function App() {
                     </div>
 
                     <div className="flex flex-wrap gap-2 mt-6 justify-center md:justify-start">
-                      <span className="text-[10px] font-mono tracking-wider text-[#00FF41] border border-[#00FF41]/35 bg-[#050505]/80 px-3 py-1 rounded-[2px]">
-                        Security Research
+                      <span className="text-[10px] font-mono tracking-wider text-[#00FF41] border border-[#00FF41]/40 bg-[#00FF41]/5 px-3 py-1 rounded-[2px] font-bold">
+                        SOFTWARE DEVELOPMENT
+                      </span>
+                      <span className="text-[10px] font-mono tracking-wider text-red-400 border border-red-500/40 bg-red-950/10 px-3 py-1 rounded-[2px] font-bold shadow-[0_0_8px_rgba(239,68,68,0.15)]">
+                        APPSEC & VAPT
                       </span>
                       <span className="text-[10px] font-mono tracking-wider text-[#00E5FF] border border-[#00E5FF]/35 bg-[#050505]/80 px-3 py-1 rounded-[2px]">
-                        B.Tech CSE (Cyber Security)
+                        AWS & Docker
                       </span>
                     </div>
                   </div>
@@ -642,37 +662,28 @@ export default function App() {
                     <ScrambleText text="About me" trigger={isSlideActive(1)} />
                   </h2>
 
-                  {/* Detailed narrative intro */}
+                  {/* Professional Summary & Focus Pillars */}
                   <div className="mb-6 p-4 border border-[#00FF41]/10 bg-[#00FF41]/2 rounded-[3px] space-y-4">
                     <p className="text-xs md:text-sm leading-relaxed text-[#00FF41]/90">
-                      I’m <strong className="text-white font-semibold">K R Aarshanth</strong>, a third-year Computer Science and Engineering student specializing in <strong className="text-[#00E5FF] font-semibold">Cyber Security</strong> at Kalvium × AMET University.
-                    </p>
-                    <p className="text-xs md:text-sm leading-relaxed text-[#00FF41]/80">
-                      My journey into technology did not begin with mastery — it began with curiosity. A simple question led everything: <span className="text-[#00E5FF] italic font-semibold">How do systems work beneath the surface?</span> That curiosity pushed me into programming, where I started understanding how applications are built, how data flows through systems, and how every line of code shapes user experiences.
-                    </p>
-                    <p className="text-xs md:text-sm leading-relaxed text-[#00FF41]/80">
-                      But the deeper I went, the more I realized something important: <strong className="text-[#00E5FF] font-semibold">Every system has a hidden layer.</strong> Behind every interface lies architecture. Behind every feature lies logic. And behind every system lies vulnerability. That realization pulled me toward Cybersecurity.
-                    </p>
-                    <p className="text-xs md:text-sm leading-relaxed text-[#00FF41]/85">
-                      Like every learner, my path has been filled with unfinished ideas, failed experiments, broken code, deployment issues, endless debugging sessions, and moments of uncertainty. There were times where progress felt invisible. But growth often hides in struggle. Every failed build taught me resilience. Every bug taught me patience. Every mistake taught me how to think better. What started with simple frontend projects slowly expanded into backend systems, security workflows, AI-integrated applications, and full-stack architectures. Over time, I stopped just building things — <span className="text-white glow-text font-bold">I started understanding them.</span>
+                      {profileSummary.summary}
                     </p>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 items-stretch">
                       <div className="p-4 h-full flex flex-col justify-between bg-red-950/5 border border-red-500/20 rounded-[2px] shadow-[0_0_8px_rgba(239,68,68,0.05)]">
                         <div>
-                          <div className="font-mono text-[9px] text-[#00E5FF] tracking-wider mb-1">■ SECURITY RESEARCH</div>
-                          <p className="text-[10.5px] text-[#00FF41]/75 leading-snug">Exploring system security, risk assessment, and vulnerability discovery.</p>
+                          <div className="font-mono text-[9px] text-red-500 tracking-wider mb-1">■ APPSEC, VAPT & RED TEAM</div>
+                          <p className="text-[10.5px] text-red-200/75 leading-snug">OWASP Top 10, ethical hacking, threat intelligence, malware analysis and ML phishing detection.</p>
                         </div>
                       </div>
                       <div className="p-4 h-full flex flex-col justify-between bg-[#050505]/60 border border-[#00FF41]/15 rounded-[2px]">
                         <div>
-                          <div className="font-mono text-[9px] text-[#00E5FF] tracking-wider mb-1">■ ARTIFICIAL INTELLIGENCE</div>
-                          <p className="text-[10.5px] text-[#00FF41]/75 leading-snug">Exploring intelligent systems to improve security workflows.</p>
+                          <div className="font-mono text-[9px] text-[#00E5FF] tracking-wider mb-1">■ FULL-STACK ENGINEERING</div>
+                          <p className="text-[10.5px] text-[#00FF41]/75 leading-snug">React.js, Tailwind CSS, Node.js, Flask, FastAPI, REST APIs, JWT auth, RBAC and databases.</p>
                         </div>
                       </div>
                       <div className="p-4 h-full flex flex-col justify-between bg-[#050505]/60 border border-[#00FF41]/15 rounded-[2px]">
                         <div>
-                          <div className="font-mono text-[9px] text-[#00E5FF] tracking-wider mb-1">■ FULL STACK DEVELOPMENT</div>
-                          <p className="text-[10.5px] text-[#00FF41]/75 leading-snug">Building complete, secure systems from frontend to backend.</p>
+                          <div className="font-mono text-[9px] text-[#00E5FF] tracking-wider mb-1">■ CLOUD & DEVOPS</div>
+                          <p className="text-[10.5px] text-[#00FF41]/75 leading-snug">AWS EC2 & S3, Docker, Docker Compose, Git, GitHub and Linux-based workflows.</p>
                         </div>
                       </div>
                     </div>
@@ -685,55 +696,67 @@ export default function App() {
                           Education
                         </div>
                         <h3 className="text-white font-bold text-base md:text-lg">
-                          B.Tech – CSE (Cyber Security)
+                          {education.degree}
                         </h3>
                         <p className="text-sm text-[#00FF41]/80 mt-1">
-                          Kalvium × AMET University
+                          {education.institution}, {education.location}
                         </p>
                       </div>
                       <GraduationCap className="w-5 h-5 text-[#00E5FF] flex-shrink-0" aria-hidden="true" />
                     </div>
-                    <div className="font-mono text-xs text-[#00FF41]/60 mt-3">
-                      2024–2028
+                    <div className="font-mono text-xs text-[#00FF41]/70 mt-3">
+                      {education.period} · CGPA: {education.cgpa}
                     </div>
-                    <div className="mt-4">
-                      <div className="font-mono text-[9px] tracking-widest text-[#00E5FF] uppercase mb-2">
-                        Relevant coursework
-                      </div>
-                      <div className="flex flex-wrap gap-2">
-                        {["Cybersecurity", "Computer Networks", "Database Systems", "Programming Fundamentals"].map((course) => (
-                          <span key={course} className="px-2 py-1 text-[10px] font-mono text-[#00FF41]/80 border border-[#00FF41]/15 rounded-[2px]">
-                            {course}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="font-mono text-[11px] text-[#00FF41]/60 mt-1">
+                      Academic collaboration: {education.collaboration}
                     </div>
                   </section>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                     <div className="flex flex-col gap-3 p-4 bg-[#050505]/30 border border-[#00FF41]/10 rounded-[3px] h-full">
                       <div className="font-mono text-[9px] tracking-widest text-[#00E5FF] uppercase border-b border-[#00FF41]/10 pb-1">
-                        [ Background ]
+                        [ Certifications ]
                       </div>
-                      <p className="text-xs md:text-[12.5px] leading-relaxed text-[#00FF41]/85 flex-1">
-                        My foundation isn’t just academic—it’s built through constant experimentation with real tools like Linux, Docker, Node.js, and security tools such as Nmap and Wireshark. I’ve worked on projects ranging from full-stack web applications to security-focused systems, and participated in hackathons where I learned to build under pressure and think practically rather than theoretically.
-                      </p>
+                      <ul className="space-y-1.5 text-[10.5px] leading-snug flex-1">
+                        {certifications.map((cert, idx) => (
+                          <li key={idx} className="text-[#00FF41]/85">
+                            <span className="text-[#00E5FF] mr-1">›</span>
+                            <strong className="text-white font-medium">{cert.title}:</strong>{" "}
+                            <span className="text-[#00FF41]/70">{cert.detail}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                     <div className="flex flex-col gap-3 p-4 bg-[#050505]/30 border border-[#00FF41]/10 rounded-[3px] h-full">
                       <div className="font-mono text-[9px] tracking-widest text-[#00E5FF] uppercase border-b border-[#00FF41]/10 pb-1">
-                        [ Evolution ]
+                        [ Achievements ]
                       </div>
-                      <p className="text-xs md:text-[12.5px] leading-relaxed text-[#00FF41]/85 flex-1">
-                        I didn’t start with deep expertise—I started with curiosity. Early on, I explored general web development, but over time, I gravitated toward cybersecurity and systems thinking, where logic, problem-solving, and real-world impact intersect. My growth has been hands-on: from building simple websites to developing API-driven applications and custom systems.
-                      </p>
+                      <ul className="space-y-1.5 text-[10.5px] leading-snug flex-1">
+                        {achievements.map((ach, idx) => (
+                          <li key={idx} className="text-[#00FF41]/85">
+                            <span className="text-[#00FF41] mr-1">›</span>
+                            <strong className="text-white font-medium">{ach.title}</strong>{" "}
+                            <span className="text-[#00FF41]/70">({ach.detail})</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                     <div className="flex flex-col gap-3 p-4 bg-[#050505]/30 border border-[#00FF41]/10 rounded-[3px] h-full">
                       <div className="font-mono text-[9px] tracking-widest text-[#00E5FF] uppercase border-b border-[#00FF41]/10 pb-1">
-                        [ Drive ]
+                        [ Languages & Contact ]
                       </div>
-                      <p className="text-xs md:text-[12.5px] leading-relaxed text-[#00FF41]/85 flex-1">
-                        What pushes me is simple: I want to build things that actually matter and work in the real world. I’m not interested in surface-level knowledge. I aim to understand systems deeply, build with intent, and continuously move from "I know this" to "I can execute this" under real constraints.
-                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {profileSummary.languages.map((lang, idx) => (
+                          <span key={idx} className="font-mono text-[9.5px] text-[#00FF41] border border-[#00FF41]/25 bg-[#050505]/80 px-2 py-0.5 rounded-[2px]">
+                            {lang}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="text-[10.5px] text-[#00FF41]/75 font-mono space-y-1 pt-2 border-t border-[#00FF41]/10 mt-auto">
+                        <div>{profileSummary.location}</div>
+                        <div>{profileSummary.phone}</div>
+                        <div className="break-all">{profileSummary.email}</div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -763,36 +786,68 @@ export default function App() {
                     {/* Left side: Experience cards */}
                     <div className="flex flex-col gap-4">
                       <div className="font-mono text-[11px] tracking-wider text-[#00E5FF] border-b border-[#00FF41]/15 pb-1.5 mb-2 uppercase font-semibold">
-                        [ Cyber & Academic Roles ]
+                        [ Internships & Training ]
                       </div>
-                      <div className="space-y-4">
+                      <div className="space-y-3 max-h-[calc(100vh-300px)] overflow-y-auto pr-1 cyber-scrollbar">
                         {experiences.map((exp, idx) => {
+                          const isSecurity = exp.tag === "SECURITY";
+                          const themeColor = exp.color || "#00FF41";
+                          const borderClass = isSecurity
+                            ? "border-red-500/25 hover:border-red-500/50 shadow-[0_0_15px_rgba(239,68,68,0.08)] bg-red-950/5"
+                            : "border-[#00FF41]/10 hover:border-[#00FF41]/30 hover:shadow-[0_0_15px_rgba(0,255,65,0.02)]";
+                          const arrowColor = isSecurity ? "text-red-500" : "text-[#00FF41]";
+                          const pointTextColor = isSecurity ? "text-red-200/80" : "text-[#00FF41]/80";
+                          const subColor = isSecurity ? "text-red-400" : "text-[#00E5FF]";
+                          const periodColor = isSecurity ? "text-red-500/60" : "text-[#00FF41]/50";
+
                           return (
-                            <div 
-                              key={idx} 
-                              className="cyber-card p-5 rounded-[3px] flex gap-4 bg-black/60 border border-[#00FF41]/10 hover:border-[#00FF41]/30 hover:shadow-[0_0_15px_rgba(0,255,65,0.02)] transition-all duration-300"
+                            <div
+                              key={idx}
+                              className={`cyber-card p-4 rounded-[3px] flex gap-3 bg-black/60 border transition-all duration-300 ${borderClass}`}
                             >
                               <div
                                 className="w-2 h-2 rounded-full flex-shrink-0 mt-1.5 animate-pulse"
                                 style={{
-                                  backgroundColor: exp.color || "#00FF41",
-                                  boxShadow: `0 0 8px ${exp.color || "#00FF41"}`
+                                  backgroundColor: themeColor,
+                                  boxShadow: `0 0 8px ${themeColor}`
                                 }}
                               />
                               <div>
-                                <div className="font-bold text-white text-sm md:text-base flex items-center gap-2">
+                                <div className={`font-bold ${isSecurity ? "text-red-100" : "text-white"} text-xs md:text-sm flex flex-wrap items-center gap-2`}>
                                   {exp.role}
+                                  {exp.tag && (
+                                    <span
+                                      className={`text-[8.5px] font-mono tracking-wider px-1.5 py-0.5 rounded-[2px] border uppercase ${
+                                        isSecurity
+                                          ? "bg-red-950 border-red-500/30 text-red-400 animate-pulse"
+                                          : "bg-[#050505] border-[#00FF41]/25 text-[#00E5FF]"
+                                      }`}
+                                    >
+                                      {exp.tag}
+                                    </span>
+                                  )}
                                 </div>
-                                <div className="font-mono text-xs text-[#00E5FF] font-semibold mt-0.5">{exp.organization}</div>
-                                <div className="font-mono text-[9.5px] text-[#00FF41]/50 uppercase mt-0.5 tracking-wider">{exp.period}</div>
-                                <div className="mt-3 space-y-1.5">
+                                <div className={`font-mono text-[11px] ${subColor} font-semibold mt-0.5`}>{exp.organization}</div>
+                                <div className={`font-mono text-[9px] ${periodColor} uppercase mt-0.5 tracking-wider`}>{exp.period}</div>
+                                <div className="mt-2 space-y-1">
                                   {exp.points.map((pt, pIdx) => (
-                                    <div key={pIdx} className="text-xs text-[#00FF41]/80 flex gap-2">
-                                      <span className="text-[#00FF41]">›</span>
+                                    <div key={pIdx} className={`text-[11px] ${pointTextColor} flex gap-2 leading-snug`}>
+                                      <span className={arrowColor}>›</span>
                                       <span>{pt}</span>
                                     </div>
                                   ))}
                                 </div>
+                                {exp.website && (
+                                  <a
+                                    href={exp.website}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1 text-[10px] font-mono text-[#00E5FF] hover:text-[#00FF41] mt-2 transition-colors"
+                                  >
+                                    <ExternalLink className="w-3 h-3" />
+                                    {exp.website.replace(/^https?:\/\//, "")}
+                                  </a>
+                                )}
                               </div>
                             </div>
                           );
@@ -808,17 +863,17 @@ export default function App() {
                           [ Strategic Focus ]
                         </div>
                         <p className="text-xs text-[#00FF41]/85 leading-relaxed">
-                          My current focus is centered around building strong technical foundations while expanding into advanced system-level thinking. <strong className="text-white">I believe mastery starts with fundamentals.</strong> That’s why I spend significant time understanding:
+                          Focused on building full-stack, security-aware systems with hands-on practice across web development, cloud computing and offensive/defensive security. Key areas of interest:
                         </p>
                         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-[11px] text-[#00FF41]/80 font-mono">
-                          <li className="flex items-center gap-1.5"><span className="text-[#00E5FF]">■</span> Linux system behavior</li>
-                          <li className="flex items-center gap-1.5"><span className="text-[#00E5FF]">■</span> Network recon & enumeration</li>
-                          <li className="flex items-center gap-1.5"><span className="text-[#00E5FF]">■</span> Web app vulnerabilities</li>
-                          <li className="flex items-center gap-1.5"><span className="text-[#00E5FF]">■</span> Authentication security</li>
-                          <li className="flex items-center gap-1.5"><span className="text-[#00E5FF]">■</span> Threat analysis & automation</li>
-                          <li className="flex items-center gap-1.5"><span className="text-[#00E5FF]">■</span> AI security workflows</li>
-                          <li className="flex items-center gap-1.5"><span className="text-[#00E5FF]">■</span> Backend API architecture</li>
-                          <li className="flex items-center gap-1.5"><span className="text-[#00E5FF]">■</span> Database design & scaling</li>
+                          <li className="flex items-center gap-1.5"><span className="text-[#00E5FF]">■</span> Software Engineering</li>
+                          <li className="flex items-center gap-1.5"><span className="text-[#00E5FF]">■</span> Application Security</li>
+                          <li className="flex items-center gap-1.5"><span className="text-[#00E5FF]">■</span> VAPT & Ethical Hacking</li>
+                          <li className="flex items-center gap-1.5"><span className="text-[#00E5FF]">■</span> Cloud Security (AWS)</li>
+                          <li className="flex items-center gap-1.5"><span className="text-[#00E5FF]">■</span> REST APIs, Auth & RBAC</li>
+                          <li className="flex items-center gap-1.5"><span className="text-[#00E5FF]">■</span> ML Phishing Detection</li>
+                          <li className="flex items-center gap-1.5"><span className="text-[#00E5FF]">■</span> Docker-based Development</li>
+                          <li className="flex items-center gap-1.5"><span className="text-[#00E5FF]">■</span> Threat Intel & Red Teaming</li>
                         </ul>
                         <p className="text-[11px] text-[#00FF41]/70 leading-relaxed italic mt-1 border-l border-[#00FF41]/30 pl-2 font-mono">
                           "My long-term goal is to become a Cybersecurity Engineer and Advanced Systems Builder — someone capable of understanding, building, breaking, securing, and optimizing systems at a professional level."
@@ -835,7 +890,9 @@ export default function App() {
                         </p>
                         <div className="p-3 bg-[#00FF41]/2 border border-[#00FF41]/10 rounded-[2px] text-[11px] text-[#00FF41]/80 font-mono space-y-1">
                           <div className="text-white font-bold uppercase mb-1 text-[10px]">DEPARTMENTAL ROLE:</div>
-                          <p className="text-[10.5px]">Served as <strong className="text-[#00E5FF]">Documentation Archivist for the CSE Department</strong> at Kalvium × AMET University (2025–2026), managing academic records, project archives, and structure.</p>
+                          <p className="text-[10.5px]">
+                            <strong className="text-[#00E5FF]">{leadership.role}</strong>, {leadership.organization} ({leadership.period}); {leadership.summary}
+                          </p>
                         </div>
                         <p className="text-[11px] text-[#00E5FF] font-semibold font-mono uppercase tracking-wider text-center mt-1">
                           “Taking responsibility when things break. Staying consistent when motivation fades. And pushing forward.”
@@ -997,7 +1054,7 @@ export default function App() {
                                 rel="noopener noreferrer"
                                 className="text-[9px] font-mono border border-[#00FF41]/30 hover:border-[#00FF41] text-[#00FF41] px-3 py-1 rounded-[2px] transition-colors"
                               >
-                                View Repository →
+                                {proj.linkLabel || "View Repository →"}
                               </a>
                             </div>
                           </div>
@@ -1090,29 +1147,29 @@ export default function App() {
                       <ScrambleText text="Get in Touch" trigger={isSlideActive(6)} />
                     </h2>
                     <p className="text-xs md:text-sm text-[#00FF41]/85 max-w-lg leading-relaxed mb-6">
-                      Cybersecurity researcher and systems builder open to internship, freelance, and security auditor opportunities. Reach out for secure collaborations.
+                      Third-year B.Tech CSE (Cyber Security) student focused on software engineering, application security, VAPT and cloud security. Open to internships, full-stack projects and security collaborations.
                     </p>
 
                     <div className="flex flex-col gap-4">
                       <a
-                        href="mailto:aarshanth5119@gmail.com"
+                        href={`mailto:${profileSummary.email}`}
                         className="inline-flex items-center gap-3 bg-[#00FF41]/4 border border-[#00FF41]/25 hover:border-[#00FF41] text-white px-5 py-3 rounded-[2px] transition-all duration-300 max-w-max hover:shadow-[0_0_12px_rgba(0,255,65,0.4)] font-mono text-xs md:text-sm"
                       >
                         <Mail className="w-4 h-4 text-[#00FF41]" />
-                        <span>aarshanth5119@gmail.com</span>
+                        <span>{profileSummary.email}</span>
                       </a>
 
                       <div className="inline-flex items-center gap-2 border border-[#00FF41]/20 bg-[#00FF41]/4 px-3 py-1.5 rounded-[2px] w-max">
                         <span className="w-1.5 h-1.5 bg-[#00FF41] rounded-full animate-ping" />
                         <span className="font-mono text-[9px] text-[#00FF41] tracking-wider uppercase font-semibold">
-                          Active System Auditor
+                          Software Dev · AppSec · Cloud Security
                         </span>
                       </div>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-4 mt-8 font-mono text-[10px] md:text-xs">
                       <a
-                        href="https://github.com/Aarsh29"
+                        href={profileSummary.github}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-[#00FF41]/50 hover:text-[#00FF41] transition-colors py-1"
@@ -1121,7 +1178,7 @@ export default function App() {
                       </a>
                       <span className="h-3.5 w-[1px] bg-[#00FF41]/15" />
                       <a
-                        href="https://www.linkedin.com/in/aarsh2906/"
+                        href={profileSummary.linkedin}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-[#00FF41]/50 hover:text-[#00FF41] transition-colors py-1"
@@ -1133,7 +1190,7 @@ export default function App() {
                         href="tel:+917550028237"
                         className="text-[#00FF41]/50 hover:text-[#00FF41] transition-colors py-1"
                       >
-                        +91 75500 28237
+                        {profileSummary.phone}
                       </a>
                     </div>
                   </div>
@@ -1151,13 +1208,18 @@ export default function App() {
                   ? "opacity-100 scale-100 pointer-events-auto"
                   : "opacity-0 scale-95 pointer-events-none"
               }`}>
+                <div className="font-mono text-[9px] md:text-[10px] tracking-[1.5px] md:tracking-[3px] text-[#00E5FF] uppercase mb-5 flex flex-wrap items-center justify-center gap-1.5 md:gap-2 font-bold animate-pulse text-center leading-relaxed max-w-xs sm:max-w-md md:max-w-xl">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF] animate-ping flex-shrink-0" />
+                  <span>{profileSummary.headline}  ·  {profileSummary.location}</span>
+                </div>
+
                 <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10">
                   <div className="flex-shrink-0 relative">
                     <SecureAvatar />
                   </div>
                   <div className="text-center md:text-left max-w-lg flex flex-col items-center md:items-start">
                     <h1 className="font-bold text-4xl md:text-6xl tracking-tight leading-[0.95] text-white uppercase mb-4">
-                       <ScrambleText text="K R Aarshanth" trigger={isSlideActive(0)} />
+                       <ScrambleText text="K. R. Aarshanth" trigger={isSlideActive(0)} />
                     </h1>
                     <div className="font-mono text-xs md:text-sm text-[#00FF41]/90 flex items-center justify-center md:justify-start min-h-[24px]">
                       <span>I am a&nbsp;</span>
@@ -1166,11 +1228,14 @@ export default function App() {
                     </div>
 
                     <div className="flex flex-wrap gap-2 mt-6 justify-center md:justify-start">
-                      <span className="text-[10px] font-mono tracking-wider text-[#00FF41] border border-[#00FF41]/35 bg-[#050505]/80 px-3 py-1 rounded-[2px]">
-                        Security Research
+                      <span className="text-[10px] font-mono tracking-wider text-[#00FF41] border border-[#00FF41]/40 bg-[#00FF41]/5 px-3 py-1 rounded-[2px] font-bold">
+                        SOFTWARE DEVELOPMENT
+                      </span>
+                      <span className="text-[10px] font-mono tracking-wider text-red-400 border border-red-500/40 bg-red-950/10 px-3 py-1 rounded-[2px] font-bold shadow-[0_0_8px_rgba(239,68,68,0.15)]">
+                        APPSEC & VAPT
                       </span>
                       <span className="text-[10px] font-mono tracking-wider text-[#00E5FF] border border-[#00E5FF]/35 bg-[#050505]/80 px-3 py-1 rounded-[2px]">
-                        B.Tech CSE (Cyber Security)
+                        AWS & Docker
                       </span>
                     </div>
                   </div>

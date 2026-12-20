@@ -208,7 +208,7 @@ export default function CyberHUD() {
       <div className="absolute bottom-6 right-6 md:right-14 hidden md:flex items-center gap-3 font-mono text-[8px] text-[#00FF41]/35">
         <span>SESSION: SECURE_TLS_V1.3</span>
         <span>|</span>
-        <span>AUDITOR: K R AARSHANTH</span>
+        <span>AUDITOR: K. R. AARSHANTH</span>
       </div>
 
       {/* 4. Delicate Corner Target Accents */}

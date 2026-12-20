@@ -33,7 +33,7 @@ const BOOT_LOGS_TEMPLATE: LogLine[] = [
   { text: "[  OK  ] Port 443/TCP (HTTPS) bound through secure TLS 1.3 reverse proxy", type: "ok" },
   { text: "[  OK  ] Port 3000/TCP (DEV-SRV) listening for external UI container requests", type: "ok" },
   { text: "[ INFO ] Establishing telemetry connection to core system hub...", type: "info" },
-  { text: "[  OK  ] Handshake successful: CORESYSTEM (K R Aarshanth) detected on local node", type: "ok" },
+  { text: "[  OK  ] Handshake successful: CORESYSTEM (K. R. Aarshanth) detected on local node", type: "ok" },
   { text: "[  OK  ] D3 Topology Simulation Engine initialized (438px network bounds)", type: "ok" },
   { text: "[ INFO ] Syncing defensive security metrics...", type: "info" },
   { text: "[  OK  ] Defensive Security node category verified: integrity SECURE", type: "ok" },

@@ -35,7 +35,7 @@ export default function SecureAvatar() {
             {/* Real User Image */}
             <img
               src={imgSrc}
-              alt="K R Aarshanth"
+              alt="K. R. Aarshanth"
               onError={handleImageError}
               className="w-full h-full object-cover rounded-full filter contrast-[1.05] brightness-[0.95]"
               referrerPolicy="no-referrer"
